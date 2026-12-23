@@ -1,0 +1,30 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "pretrain 单卡 (debug)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "train_pretrain.py",
+            "cwd": "${workspaceFolder}/trainer",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "args": []
+        },
+        {
+            "name": "pretrain 双卡 (torchrun)",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "torch.distributed.run",
+            "cwd": "${workspaceFolder}/trainer",
+            "console": "integratedTerminal",
+            "subProcess": true,
+            "justMyCode": true,
+            "args": [
+                "--nproc_per_node=2",
+                "--master_port=29500",
+                "train_pretrain.py"
+            ]
+        }
+    ]
+}

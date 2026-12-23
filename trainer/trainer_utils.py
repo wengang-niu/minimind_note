@@ -59,8 +59,8 @@ def get_lr(current_step, total_steps, lr, warmup_ratio=0.0):
     # Training loops pass one-based steps; step 0 is before the first update.
     if warmup > 0 and current_step <= warmup:
         return lr * current_step / warmup
-    angle = math.pi * (current_step - warmup) / max(1, total_steps - warmup)
-    return lr * (0.1 + 0.45 * (1 + math.cos(angle)))
+    angle = math.pi * (current_step - warmup) / max(1, total_steps - warmup) #[0-1]-->[0-pi]
+    return lr * (0.1 + 0.45 * (1 + math.cos(angle)))  #[0.0-2.0]->[0.0,0.9]->[0.1,1.0] 也就是lr从lr*1.0逐步降低到lr*0.1
 
 
 # ======== 分布式初始化 ========
