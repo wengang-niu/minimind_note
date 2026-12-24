@@ -11,8 +11,8 @@ class MiniMindConfig(PretrainedConfig):
     model_type = "minimind"
     def __init__(self, hidden_size=768, num_hidden_layers=8, use_moe=False, **kwargs):
         super().__init__(**kwargs)
-        self.hidden_size = hidden_size
-        self.num_hidden_layers = num_hidden_layers
+        self.hidden_size = hidden_size #隐藏层维度
+        self.num_hidden_layers = num_hidden_layers   
         self.use_moe = use_moe
         self.dropout = kwargs.get("dropout", 0.0)
         self.vocab_size = kwargs.get("vocab_size", 6400)
