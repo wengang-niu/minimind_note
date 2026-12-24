@@ -5,3 +5,6 @@ out
 website/
 docs-minimind/
 dataset/pretrain_t2t_mini.jsonl
+out/*
+temp
+checkpoints/*
